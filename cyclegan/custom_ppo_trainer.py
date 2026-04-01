@@ -8,7 +8,7 @@ class CustomPPOActorCritic(nn.Module):
         super().__init__()
         self.actor = causal_lm_model
         # Add a value head to the base causal LM
-        hidden_size = self.actor.config.hidden_size
+        hidden_size = self.actor.model.lm_head.in_features
         self.value_head = nn.Linear(hidden_size, 1)
         
     def forward(self, input_ids, attention_mask=None):

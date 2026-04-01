@@ -84,7 +84,6 @@ def train(use_trl=True):
                 dataloader=formal_dataloader,
                 epochs=1
             )
-            
         else:
             print("Using Custom Vanilla PyTorch PPO Trainer...")
             # Train G_I2F

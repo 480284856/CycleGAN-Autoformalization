@@ -9,7 +9,8 @@ import transformers
 
 class Generator(nn.Module):
     def __init__(self,
-        model_name: str = "deepseek-ai/DeepSeek-Math-7B",
+        model_name: str = "deepseek-ai/deepseek-math-7b-rl",
+        device: str = "cuda"
     ):
         """
         The generator is a model that is used to generate statements.
@@ -30,9 +31,12 @@ class Generator(nn.Module):
             model_name: The name of the pre-trained model to use.
         """
         super().__init__()
-        self.model = transformers.AutoModelForCausalLM.from_pretrained(model_name)
+        self.model = transformers.AutoModelForCausalLM.from_pretrained(model_name).to(device)
         self.tokenizer = transformers.AutoTokenizer.from_pretrained(model_name)
     
-    def generate(self, x: torch.Tensor):
-        return self.model.generate(x)
+    def generate(self, x: torch.Tensor, *args, **kwargs):
+        return self.model.generate(x, *args, **kwargs)
+    
+    def forward(self, x: torch.Tensor, *args, **kwargs):
+        return self.model(x, *args, **kwargs)
     
